@@ -3,7 +3,8 @@ import pandas as pd
 import os
 
 from src.config import Config
-from src.predict import load_artifacts, predict
+from src.predict import predict
+from src.persistence import load_artifacts
 
 def main():
     st.set_page_config(page_title="GradeLens MVP Dashboard", layout="wide")

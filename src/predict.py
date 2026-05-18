@@ -1,20 +1,4 @@
 import pandas as pd
-import joblib
-
-def load_artifacts(model_path: str, pipeline_path: str) -> tuple:
-    """
-    Load serialized model and preprocessing pipeline from disk.
-    
-    Parameters:
-        model_path (str): Path to the saved model artifact.
-        pipeline_path (str): Path to the saved pipeline artifact.
-        
-    Returns:
-        tuple: (fitted_model, fitted_pipeline)
-    """
-    model = joblib.load(model_path)
-    pipeline = joblib.load(pipeline_path)
-    return model, pipeline
 
 def predict(new_data: pd.DataFrame, model, pipeline) -> pd.Series:
     """
