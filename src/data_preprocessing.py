@@ -2,30 +2,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from typing import Tuple
 
-def load_data(filepath: str) -> pd.DataFrame:
-    """
-    Load raw data from a CSV file.
-    
-    Parameters:
-        filepath (str): Path to the CSV file.
-        
-    Returns:
-        pd.DataFrame: Loaded data.
-    """
-    # In a real scenario, this would load the actual CSV.
-    # We use a try-except to return an empty DataFrame with the correct columns if file doesn't exist
-    try:
-        return pd.read_csv(filepath)
-    except FileNotFoundError:
-        # Returning dummy data for the purpose of a working pipeline script
-        return pd.DataFrame({
-            'Attendance_Percent': [90, 45, 80, 95],
-            'Peer_Score_Given': [4, 2, 4, 5],
-            'Peer_Score_Received': [4, 3, 4, 5],
-            'Assignments_Avg': [85, 40, 75, 90],
-            'Department': ['CS', 'Math', 'CS', 'Physics'],
-            'Performance_Category': ['High', 'At-Risk', 'Average', 'High']
-        })
+
 
 def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     """
