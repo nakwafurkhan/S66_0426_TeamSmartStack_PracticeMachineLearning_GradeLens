@@ -10,8 +10,10 @@ class Config:
     
     # Target and Features
     TARGET_COLUMN = 'Performance_Category'
-    NUMERICAL_COLS = ['Attendance_Percent', 'Peer_Score_Given', 'Peer_Score_Received', 'Assignments_Avg']
-    CATEGORICAL_COLS = ['Department']
+    NUMERICAL_FEATURES = ['Attendance_Percent', 'Peer_Score_Given', 'Peer_Score_Received', 'Assignments_Avg']
+    CATEGORICAL_FEATURES = ['Department']
+    EXCLUDED_COLUMNS = ['StudentID']  # Assuming StudentID might be present, excluded to prevent leakage
+    ALL_FEATURES = NUMERICAL_FEATURES + CATEGORICAL_FEATURES
     
     # Model configuration
     TEST_SIZE = 0.2

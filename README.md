@@ -15,6 +15,28 @@ Based on the supervised learning framework, the GradeLens project is defined as 
 * **Class Balance**: Imbalanced (Majority of students fall into the "Average" class)
 * **Success Criteria & Metrics**: Because of class imbalance, we cannot rely on accuracy. We optimize and evaluate our model using the **Macro-averaged F1 Score**, along with Precision and Recall.
 
+### Feature and Target Definitions
+
+#### Target Variable
+- **Column:** `Performance_Category`
+- **Type:** Multi-class Classification
+- **Business Meaning:** The final performance tier of the student (High, Average, At-Risk), helping educators proactively support struggling students.
+
+#### Included Features
+**Numerical Features (4):**
+- `Attendance_Percent`: Percentage of classes attended (known during the semester).
+- `Peer_Score_Given`: Average score the student gave to peers (known during the semester).
+- `Peer_Score_Received`: Average score the student received from peers (known during the semester).
+- `Assignments_Avg`: Average grade on completed assignments (known during the semester).
+
+**Categorical Features (1):**
+- `Department`: The department the student belongs to (e.g., CS, Math) (known from enrollment).
+
+*All included features are valid and strictly available at prediction time (mid-semester or end of semester before final grades).*
+
+#### Excluded Columns
+- `StudentID`: Unique identifier, carries no generalizable predictive signal and risks overfitting.
+
 ---
 
 # 1. Complete Machine Learning Workflow
