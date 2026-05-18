@@ -39,6 +39,28 @@ Based on the supervised learning framework, the GradeLens project is defined as 
 
 ---
 
+## 2. Feature Distribution Analysis (EDA)
+
+Before modeling, an exploratory data analysis (EDA) was performed to inspect feature distributions, skewness, and class imbalance. A Jupyter-style EDA script (`notebooks/eda.py`) was used to generate these findings.
+
+### Numerical Features
+- **Attendance_Percent**: Moderately left-skewed (-1.58 skewness), meaning most students have relatively high attendance. No extreme outliers beyond natural variance.
+- **Assignments_Avg**: Left-skewed (-0.97 skewness) with a mean around 77%. The values cap naturally at 100%.
+- **Peer_Score_Given & Received**: Both are slightly left-skewed, capping at 5.0. 
+- *Transformation Decision*: Given that we will be using tree-based models (Random Forest) which are robust to skewness and scaling, we **do not need to apply log transformations** or standard scaling. If we switch to linear models later, scaling will be required.
+
+### Categorical Features
+- **Department**: Imbalanced but acceptable. CS dominates (41.6%), followed by Math (31.6%), Biology (13.4%), and Physics (13.4%). No highly rare categories (<1%) that require grouping into an "Other" category.
+
+### Target Distribution Comparison
+- **Performance_Category**: The target is heavily imbalanced.
+  - Average: 60.6%
+  - High: 22.8%
+  - At-Risk: 16.6%
+- Comparing distributions reveals that **High Performing** students have visibly clustered higher `Assignments_Avg` and `Peer_Score_Received`, confirming these features contain strong predictive signal.
+
+---
+
 # 1. Complete Machine Learning Workflow
 
 ## 1. Raw Data Collection
