@@ -6,6 +6,17 @@ Machine Learning is a process where systems learn patterns from data and make pr
 
 ---
 
+## Problem Definition: GradeLens
+
+Based on the supervised learning framework, the GradeLens project is defined as follows:
+
+* **Problem Type**: Multi-class Classification
+* **Target Variable**: `Performance_Category` (High, Average, At-Risk)
+* **Class Balance**: Imbalanced (Majority of students fall into the "Average" class)
+* **Success Criteria & Metrics**: Because of class imbalance, we cannot rely on accuracy. We optimize and evaluate our model using the **Macro-averaged F1 Score**, along with Precision and Recall.
+
+---
+
 # 1. Complete Machine Learning Workflow
 
 ## 1. Raw Data Collection
