@@ -29,7 +29,7 @@ Raw data may contain:
 
 This stage is important because poor-quality data negatively affects model performance.
 
----
+
 
 ## 2. Feature Engineering
 
@@ -249,27 +249,4 @@ Monitoring prevents silent model degradation.
 * Monitoring is essential after deployment
 * Most ML failures happen due to data and pipeline issues rather than algorithms
 
----
 
-## Setup Instructions
-
-1. **Python Version**: Python 3.9+ is required.
-2. **Create virtual environment**:
-   ```bash
-   python -m venv venv
-   ```
-3. **Activate environment**:
-   * Mac/Linux:
-     ```bash
-     source venv/bin/activate
-     ```
-   * Windows:
-     ```bash
-     venv\Scripts\activate
-     ```
-4. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. **Run the pipeline**:
-   *(Instructions on running data processing and training scripts go here)*
